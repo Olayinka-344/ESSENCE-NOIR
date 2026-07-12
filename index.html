@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Perfume Brand</title>
+</head>
+<body>
+    <header>
+    <nav>
+        <img src="picVid/brownlogo.png" alt="">
+        <h2 class="brand-name">ESSENCE NOIR</h2>
+        <ul class="navigation">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#collection">COLLECTION</a></li>
+            <li><a href="#order">ORDER</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <section class="hero" id="home">
+            <video src="picVid/perfvid.mp4" autoplay loop muted preload="metadata"></video>
+            <h2>LUXURY FRAGRANCES <br> FOR EVERY MOOD</h2>
+            <h5>long-lasting scents crafted to leave a lasting impression.</h5>
+            <button type="button" class="shop"><a href="#collection">Shop Now</a></button>
+    </section>
+
+    <main class="collection hidden" id="collection">
+        <h2 class="sectionhead hidden">COLLECTION</h2>
+        <section class="products hidden" id="men">
+            <h3>Men's Perfume</h3>
+            <button type="button" class="see-all"><a href="product.html#men">SEE ALL ></a></button>
+            <div class="carousel hidden" id="menCarousel">
+
+            </div>
+        </section>
+        <section class="products hidden">
+            <h3>women's Perfume</h3>
+            <button class="see-all hidden"><a href="product.html#women">SEE ALL ></a></button>
+            <div class="carousel hidden" id="womenCarousel">
+            
+            </div>
+        </section>
+        <section class="products hidden">
+            <h3>Perfume Oils</h3>
+            <button type="button" class="see-all hidden" ><a href="product.html#oil">SEE ALL ></a></button>
+            <div class="carousel hidden" id="oilCarousel">
+            
+            </div>
+        </section>
+    </main>
+
+    <section class="order hidden" id="order">
+        <h2 class="sectionhead hidden">ORDER</h2>
+        <form id="orderForm" class="order-form" hidden>
+            <div class="form-group hidden">
+                <label for="">Full Name</label>
+                <input type="text" name="buyer_name" required>
+            </div>
+            <div class="form-group hidden">
+                <label for="">Phone Number</label>
+                <input type="number" name="buyer_phone" required>
+            </div>
+            <div class="form-group hidden">
+                <label for="">Email Address</label>
+                <input type="email" name="buyer_email" required>
+            </div>
+            <div class="form-group hidden">
+                <label for="">Product Name</label>
+                <input type="text" name="product_name" id="productName" readonly>
+            </div>
+            <div class="form-group hidden">
+                <label for="">Quantity</label>
+                <input type="number" name="product_quantity" required>
+            </div>
+            <div class="form-group hidden">
+                <label for="">Price</label>
+                <input type="text"  name="price" id="productPrice" readonly>
+            </div>
+            <div class="form-group address hidden">
+                <label for="">Delivery Address</label>
+                <textarea name="delivery_address" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="submit hidden">Place Order</button>
+        </form>
+        <h6 class="hidden">long-lasting scents crafted to leave a lasting impression.</h6>
+    </section>
+<!--
+    <section id="reviews" class="reviewSection">
+        <h2 class="sectionhead">Customer Reviews</h2>
+        <form id="reviewForm" class="review-form">
+            <div class="form-group reviewname">
+            <label for="">Full Name</label>
+            <input type="text" id="reviewerName" required>
+            </div>
+            <select id="reviewRating" class="rating">
+                <option value="">Select Rating</option>
+                <option value="5">5 stars</option>
+                <option value="4">4 stars</option>
+                <option value="3">3 stars</option>
+                <option value="2">2 stars</option>
+                <option value="1">1 stars</option>
+            </select>
+            <div class="form-group address reviewtexts">
+            <label for="">Your Review</label>
+            <textarea id="reviewerText" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="submit sub">Submit Review</button>
+        </form>
+        <div id="reviewContainer" class="reviewContainer">
+                
+        </div>
+    </section>
+    -->
+    <section class="contact hidden" id="contact">
+        <h2 class="sectionhead hidden">Trust & Information✔</h2>
+        <div class="trust hidden">
+            <div class="trustcol hidden">
+                <img src="picVid/fastdelivery.png" alt="">
+                <h4>Fast Delivery</h4>
+                <p>we deliver your products fast</p>
+            </div>
+            <div class="trustcol hidden">
+                <img src="picVid/original.png" alt="">
+                <h4>Original</h4>
+                <p>we deliver your products fast</p>
+            </div>
+            <div class="trustcol hidden">
+                <img src="picVid/secure.png" alt="">
+                <h4>Secure Order</h4>
+                <p>we deliver your products fast</p>
+            </div>
+        </div>
+
+        <div class="information hidden">
+            <div class="infocol shopNow hidden">
+                <h3 class="shopNowh3 hidden">Shop Now✅</h3>
+                <img src="picVid/whitelogo.png" alt="">
+                <img src="picVid/mail.png" alt="">
+                <p><a href="mailto">idowuolayinkajames514@gmail.com</a></p>
+            </div>
+            <div class="infocol infbox hidden">
+                <h4>Socials</h4>
+                <img src="picVid/Instagram.png" alt="">
+                <img src="picVid/tiktok.png" alt="">
+                <img src="picVid/X.png" alt="">
+                <p>IG:<a href="https://www.instagram.com/@official_hotmocha" target="_blank"> @official_hotmocha</a><br> 
+                    TikTok:<a href="https://www.tiktok.com/@james.d.e.v" target="_blank"> @james.d.e.v </a>
+                    <br>X: <a href="https://x.com/@olayinka_i26401" target="_blank">@olayinka_i26401</a></p>
+            </div>
+            <div class="infocol infbox hidden">
+                <h4>Contact</h4>
+                <img src="picVid/WhatsApp.png" alt="">
+                <img src="picVid/phonecall.png" alt="">
+                <img src="picVid/sms.png" alt="">
+                <p>whatsapp: <a href="https://wa.me/2349155077921?text=Hello%20I'm%20___">09155077921</a><br>
+                 Call 📞: <a href="tel:+2349031792963">09031792963</a> <br>
+                SMS 💬: <a href="sms:+2349031792963?body=Hello%20I'm%20___">09031792963</a>
+                </p>
+            </div>
+            <h6 class="copyright hidden">Copyright</h6>
+        </div>
+    </section>
+    
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <title>products page</title>
+</head>
+
+<body>
+  <header>
+    <nav>
+        <img src="picVid/brownlogo.png" alt=""> 
+        <h2 class="brand-name">ESSENCE NOIR</h2>
+        <ul class="navigation">
+            <li><a href="index.html#home">HOME</a></li>
+            <li><a href="index.html#collection">COLLECTION</a></li>
+            <li><a href="index.html#order">ORDER</a></li>
+            <li><a href="index.html#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+    </header>
+  <main class="collection hidden" id="collection">
+    <div class="producthtmlsection">
+      <h2 class="sectionhead hidden">COLLECTION</h2>
+    </div>
+        <section class="productGrid hidden" id="men">
+            <h3>Men's Perfume</h3>
+            <div class="product-grid hidden" id="menCarousel">
+
+            </div>
+        </section>
+        <section class="productGrid hidden">
+            <h3>women's Perfume</h3>
+            <div class="product-grid hidden" id="womenCarousel">
+            
+            </div>
+        </section>
+        <section class="productGrid hidden">
+            <h3>Perfume Oil</h3>
+            <div class="product-grid hidden" id="oilCarousel">
+            
+            </div>
+        </section>
+    </main>
+
+    <section class="order hidden" id="order">
+        <h2 class="sectionhead hidden">ORDER</h2>
+        <form id="orderForm" class="order-form hidden">
+            <div class="form-group hidden">
+                <label for="">Full Name</label>
+                <input type="text" name="buyer_name" required>
+            </div>
+            <div class="form-group hidden">
+                <label for="">Phone Number</label>
+                <input type="number" name="buyer_phone" required>
+            </div>
+            <div class="form-group hidden">
+                <label for="">Email Address</label>
+                <input type="email" name="buyer_email" required>
+            </div>
+            <div class="form-group hidden">
+                <label for="">Product Name</label>
+                <input type="text" name="product_name" id="productName" readonly>
+            </div>
+            <div class="form-group hidden">
+                <label for="">Quantity</label>
+                <input type="number" name="product_quantity" required>
+            </div>
+            <div class="form-group hidden">
+                <label for="">Price</label>
+                <input type="text"  name="price" id="productPrice" readonly>
+            </div>
+            <div class="form-group address hidden">
+                <label for="">Delivery Address</label>
+                <textarea name="delivery_address" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="submit hidden">Place Order</button>
+        </form>
+        <h6>long-lasting scents crafted to leave a lasting impression.</h6>
+    </section>
+
+     <section class="contact hidden" id="contact">
+        <h2 class="sectionhead hidden">Trust & Information✔</h2>
+        <div class="trust hidden">
+            <div class="trustcol hidden">
+                <img src="picVid/fastdelivery.png" alt="">
+                <h4>Fast Delivery</h4>
+                <p>we deliver your products fast</p>
+            </div>
+            <div class="trustcol hidden">
+                <img src="picVid/original.png" alt="">
+                <h4>Original</h4>
+                <p>we deliver your products fast</p>
+            </div>
+            <div class="trustcol hidden">
+                <img src="picVid/secure.png" alt="">
+                <h4>Secure Order</h4>
+                <p>we deliver your products fast</p>
+            </div>
+        </div>
+
+        <div class="information hidden">
+            <div class="infocol shopNow hidden">
+                <h3 class="shopNowh3 hidden">Shop Now✅</h3>
+                <img src="picVid/whitelogo.png" alt="">
+                <img src="picVid/mail.png" alt="">
+                <p><a href="mailto">idowuolayinkajames514@gmail.com</a></p>
+            </div>
+            <div class="infocol infbox hidden">
+                <h4>Socials</h4>
+                <img src="picVid/Instagram.png" alt="">
+                <img src="picVid/tiktok.png" alt="">
+                <img src="picVid/X.png" alt="">
+                <p>IG:<a href="https://www.instagram.com/@official_hotmocha" target="_blank"> @official_hotmocha</a><br> 
+                    TikTok:<a href="https://www.tiktok.com/@james.d.e.v" target="_blank"> @james.d.e.v </a>
+                    <br>X: <a href="https://x.com/@olayinka_i26401" target="_blank">@olayinka_i26401</a></p>
+            </div>
+            <div class="infocol infbox hidden">
+                <h4>Contact</h4>
+                <img src="picVid/WhatsApp.png" alt="">
+                <img src="picVid/phonecall.png" alt="">
+                <img src="picVid/sms.png" alt="">
+                <p>whatsapp: <a href="https://wa.me/2349155077921?text=Hello%20I'm%20___">09155077921</a><br>
+                 Call 📞: <a href="tel:+2349031792963">09031792963</a> <br>
+                SMS 💬: <a href="sms:+2349031792963?body=Hello%20I'm%20___">09031792963</a>
+                </p>
+            </div>
+            <h6 class="copyright hidden">Copyright</h6>
+        </div>
+    </section>
+    
+  
+  <script>
+    console.log("JavaScript loaded");
+
+const SHEET_ID = "1ArkDYVX9G9xXIrgDKTEb3CVFE-4LyzU6mb9xAnIyS-4";
+const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
+
+fetch(SHEET_URL)
+    .then(res => res.text())
+    .then(text => {
+        const json = JSON.parse(text.substring(47, text.length - 2));
+        const rows = json.table.rows.filter(row => row.c && row.c.length > 4);
+        console.log("Loaded rows:", rows.length);
+        renderProducts(rows);
+    })
+    .catch(err => {
+        console.error("Sheet fetch error:", err);
+    });
+function renderProducts(rows) {
+  rows.forEach((row, index) => {
+    const id       = row.c[0]?.v;
+    const category = row.c[1]?.v?.toString().trim().toLowerCase();
+    const name     = row.c[2]?.v;
+    const price    = row.c[3]?.v;
+    const image = row.c[4]?.v?.toString().replace(/\s/g, "");
+    const status   = row.c[5]?.v?.toString().trim().toLowerCase();
+
+    console.log("ROW", index, { category, name, price, image, status });
+
+    if (!name || status !== "available") return;
+
+    const card = createProductCard(name, price, image);
+
+    if (category === "men") {
+      document.getElementById("menCarousel")?.appendChild(card);
+    } 
+    else if (category === "women") {
+      document.getElementById("womenCarousel")?.appendChild(card);
+    } 
+    else if (category === "oils") {
+      document.getElementById("oilCarousel")?.appendChild(card);
+    }
+  });
+}
+function createProductCard(name, price, image) {
+  const article = document.createElement("article");
+  article.className = "product-cardAll";
+
+  article.innerHTML = `
+    <img 
+  src="${image}" 
+  alt="${name}"
+  onload="console.log('IMAGE LOADED:', this.src)"
+  onerror="console.error('IMAGE FAILED:', this.src); this.src='placeholder.jpg'"
+    >
+    <h3>${name}</h3>
+    <p>₦${price}</p>
+    <button 
+      class="order-btn" 
+      type="button"
+      data-product="${name}"
+      data-price="${price}">
+      Order Now
+    </button>
+  `;
+
+  return article;
+}
+
+document.addEventListener("click", function (e) {
+  if (e.target.classList.contains("order-btn")) {
+    document.getElementById("productName").value = e.target.dataset.product;
+    document.getElementById("productPrice").value = e.target.dataset.price;
+    document.getElementById("orderForm").scrollIntoView({ behavior: "smooth" });
+  }
+});
+
+const hiddenElements = document.querySelectorAll(".hidden");
+function checkVisibility(){
+    hiddenElements.forEach(element => {
+        const Rect = element.getBoundingClientRect();
+        const height = window.innerHeight;
+
+        if(Rect.top < height - 20){
+            if(element.classList.contains("hidden")){
+                element.classList.add('slideup');
+            }
+        }else{
+            element.classList.remove('slideup');
+        }
+    });
+}
+window.addEventListener("scroll", checkVisibility);
+checkVisibility;
+  </script>
+</body>
+
+</html>
